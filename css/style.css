@@ -107,3 +107,25 @@ button { font: inherit; }
 .site-footer { min-height: 88px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); color: #85877f; font: 9px var(--mono); letter-spacing: .06em; text-transform: uppercase; }
 .site-footer .wordmark { color: var(--ink); font: 800 23px var(--sans); letter-spacing: -.09em; text-transform: none; }
 :focus-visible { outline: 2px solid #718664; outline-offset: 4px; }
+
+
+/* Accessibility and small-screen polish */
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  padding: 12px 16px;
+  background: var(--ink);
+  color: var(--paper);
+  transform: translateY(-160%);
+  transition: transform .2s ease;
+}
+.skip-link:focus { transform: translateY(0); }
+.site-nav a:focus-visible, .text-link:focus-visible, .project-link:focus-visible,
+.contact-link:focus-visible, .wordmark:focus-visible { outline-offset: 5px; }
+@media (max-width: 380px) {
+  .hero-title { font-size: clamp(49px, 12.5vw, 58px); }
+  .contact-content h2 { font-size: 58px; }
+  .project-topline { flex-wrap: wrap; }
+}
